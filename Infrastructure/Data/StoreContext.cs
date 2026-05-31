@@ -3,11 +3,15 @@ using Core.Entities;
 
 namespace Infrastructure.Data
 {
-    public class StoreContext(DbContextOptions options) : DbContext(options)
+    public class StoreContext : DbContext
     {
+        public StoreContext(DbContextOptions<StoreContext> options) : base(options)
+        {
+        }
+
         public DbSet<Product> products { get; set; }
 
-        override protected void OnModelCreating(ModelBuilder modelBuilder)
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfigurationsFromAssembly(typeof(StoreContext).Assembly);
