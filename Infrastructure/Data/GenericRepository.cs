@@ -81,4 +81,12 @@ public class GenericRepository<T>(StoreContext context) : IGenericRepository<T> 
     {
         return await ApplySpecification(spec).FirstOrDefaultAsync();
     }
+
+    public async Task<int> CountAsync(ISpecification<T> spec)
+    {
+        var query = context.Set<T>().AsQueryable();
+        query = spec.ApplyCrieteria(query);
+
+        return await query.CountAsync();
+    }
 }

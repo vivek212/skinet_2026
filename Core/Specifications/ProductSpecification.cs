@@ -5,11 +5,16 @@ namespace Core.Specifications;
 
 public class ProductSpecification : BaseSpecification<Product>
 {
-    public ProductSpecification(string? brand, string? type, string? sort) : base(x =>
-        (string.IsNullOrEmpty(brand) || x.Brand == brand) &&
-        (string.IsNullOrEmpty(type) || x.Type == type))
+    public ProductSpecification(ProductSpecParameters specParameters) : base(x =>
+        (string.IsNullOrEmpty(specParameters.Search) || x.Name.ToLower().Contains(specParameters.Search)) &&
+        (specParameters.Brands.Count == 0 || specParameters.Brands.Contains(x.Brand)) &&
+        (specParameters.Types.Count == 0 || specParameters.Types.Contains(x.Type)))
     {
-        switch (sort)
+
+        ApplyPaging(specParameters.PageSize * (specParameters.PageIndex - 1), 
+            specParameters.PageSize);
+
+        switch (specParameters.Sort)
         {
             case "priceAsc":
                 AddOrderBy(p => p.Price);
